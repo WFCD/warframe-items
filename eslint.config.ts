@@ -31,7 +31,13 @@ export default defineConfig(
       }
     },
     rules: {
-      '@stylistic/object-curly-spacing': ['error', 'always'],
+      '@stylistic/list-style': ['error', {
+        overrides: {
+          '{}': {
+            singleLine: { spacing: 'always' }
+          }
+        }
+      }],
       '@stylistic/max-len': [
         'error',
         {
@@ -106,6 +112,7 @@ export default defineConfig(
   ...jsonc.configs['recommended-with-json'],
   {
     files: ['**/*.json'],
+    ignores: ['items.schema.json'],
     rules: {
       'jsonc/indent': ['error', 2],
       'jsonc/quotes': ['error', 'double'],

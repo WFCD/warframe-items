@@ -203,8 +203,7 @@ const test = (base) => {
         const ash = items.find((i) => i.name === 'Ash');
         assert.ok(ash?.components?.length);
         const chassis = ash.components.find((c) =>
-          c.uniqueName?.includes('AshChassisComponent')
-        );
+          c.uniqueName?.includes('AshChassisComponent'));
         assert.ok(chassis);
         assert.strictEqual(chassis.name, undefined);
         assert.strictEqual(chassis.itemCount, 1);
@@ -520,8 +519,7 @@ const test = (base) => {
           );
           assert(results?.length > 0, `${iName} should have results`);
           results.forEach((res) =>
-            assert.strictEqual(res.type, 'Resource', `${res.name} should be a Resource type... ${res.type}`)
-          );
+            assert.strictEqual(res.type, 'Resource', `${res.name} should be a Resource type... ${res.type}`));
         });
       });
       describe('augment cards', () => {
