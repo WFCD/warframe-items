@@ -1256,8 +1256,7 @@ class Parser {
       (item.components as Component[]).forEach((component) =>
         component.drops?.forEach((drop) => {
           addRelic(drop, drop.location, true);
-        })
-      );
+        }));
     } else {
       addRelic(item, item.name);
     }
