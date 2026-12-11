@@ -1,8 +1,9 @@
 import getColors from 'get-image-colors';
 import { image as downloadImage } from 'image-downloader';
 
+import blueprintCost from './blueprintCost';
 import transformPolarity from './transformPolarity';
-import type { WikiaWarframe, Blueprint } from '../../types/shared';
+import type { WikiaWarframe } from '../../types/shared';
 
 interface OldWarframe {
   Name?: string;
@@ -72,14 +73,9 @@ export default async (
       vaulted: Vaulted ?? undefined,
       thumbnail: imageUrls[Image ?? ''],
       color: await mapColors(oldFrame, imageUrls[Image ?? '']),
-      marketCost:
-        blueprints[Name] && typeof (blueprints[Name] as Blueprint).MarketCost === 'number'
-          ? ((blueprints[Name] as Blueprint).MarketCost as number)
-          : undefined,
-      bpCost:
-        blueprints[Name] && typeof (blueprints[Name] as Blueprint).BPCost === 'number'
-          ? ((blueprints[Name] as Blueprint).BPCost as number)
-          : undefined
+      marketCost: blueprintCost(blueprints, Name, 'MarketCost'),
+      bpCost: blueprintCost(blueprints, Name, 'BPCost'),
+      bpStanding: blueprintCost(blueprints, Name, 'BPStanding')
     };
     newFrame = transformPolarity(oldFrame, newFrame);
   } catch (error) {

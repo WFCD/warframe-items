@@ -1,5 +1,6 @@
+import blueprintCost from './blueprintCost';
 import transformPolarity from './transformPolarity';
-import type { WikiaNecramech, Blueprint } from '../../types/shared';
+import type { WikiaNecramech } from '../../types/shared';
 
 interface OldNecramech {
   Name?: string;
@@ -46,10 +47,9 @@ export default (
       introduced: Introduced,
       vaulted: Vaulted ?? undefined,
       thumbnail: imageUrls[Image ?? ''],
-      marketCost:
-        blueprints[Name] && typeof (blueprints[Name] as Blueprint).MarketCost === 'number'
-          ? ((blueprints[Name] as Blueprint).MarketCost as number)
-          : undefined
+      marketCost: blueprintCost(blueprints, Name, 'MarketCost'),
+      bpCost: blueprintCost(blueprints, Name, 'BPCost'),
+      bpStanding: blueprintCost(blueprints, Name, 'BPStanding')
     };
     newMech = transformPolarity(oldMech, newMech);
   } catch (error) {

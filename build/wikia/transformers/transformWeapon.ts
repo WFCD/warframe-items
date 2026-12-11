@@ -1,6 +1,7 @@
+import blueprintCost from './blueprintCost';
 import ELEMENTS from './elements';
 import transformPolarity from './transformPolarity';
-import type { WikiaWeapon, Blueprint } from '../../types/shared';
+import type { WikiaWeapon } from '../../types/shared';
 
 const damageTypes = [
   'Impact',
@@ -270,14 +271,9 @@ export default async (
       tags: Traits ?? [],
       vaulted: (Traits ?? []).includes('Vaulted'),
       introduced: Introduced,
-      marketCost:
-        blueprints[Name] && typeof (blueprints[Name] as Blueprint).MarketCost === 'number'
-          ? ((blueprints[Name] as Blueprint).MarketCost as number)
-          : undefined,
-      bpCost:
-        blueprints[Name] && typeof (blueprints[Name] as Blueprint).BPCost === 'number'
-          ? ((blueprints[Name] as Blueprint).BPCost as number)
-          : undefined,
+      marketCost: blueprintCost(blueprints, Name, 'MarketCost'),
+      bpCost: blueprintCost(blueprints, Name, 'BPCost'),
+      bpStanding: blueprintCost(blueprints, Name, 'BPStanding'),
       thumbnail: imageUrls[Image ?? ''] ?? imageUrls[(Image ?? '').replace(/_/g, ' ')],
       slot: Slot,
       attacks: [

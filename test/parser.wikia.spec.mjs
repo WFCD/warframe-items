@@ -2,6 +2,9 @@ import assert from 'node:assert';
 
 import parser from '../build/parser';
 import transformArcanes from '../build/wikia/transformers/transformArcanes';
+import transformNecramech from '../build/wikia/transformers/transformNecramech';
+import transformWarframe from '../build/wikia/transformers/transformWarframe';
+import transformWeapon from '../build/wikia/transformers/transformWeapon';
 import { baseWikia, buildRaw } from './fixtures/wikia.fixture.mjs';
 
 const findItem = (parsed, name) => parsed.data.flatMap((c) => c.data).find((i) => i.name === name);
@@ -368,6 +371,117 @@ describe('exaltedSlot from wiki', () => {
     );
 
     assert.strictEqual(findItem(parsed, 'Desert Wind')?.exaltedSlot, 'Melee');
+  });
+});
+
+describe('blueprint standing cost', () => {
+  it('maps numeric BPStanding and BPCost, and leaves missing necramech blueprints unset', () => {
+    const standing = transformNecramech(
+      { Name: 'Bonewidow' },
+      {},
+      { Bonewidow: { BPStanding: 8000, BPCost: '8000' } }
+    );
+    assert.strictEqual(standing?.bpStanding, 8000);
+    assert.strictEqual(standing?.bpCost, undefined);
+
+    const credits = transformNecramech({ Name: 'Voidrig' }, {}, { Voidrig: { BPCost: 35000 } });
+    assert.strictEqual(credits?.bpCost, 35000);
+    assert.strictEqual(credits?.bpStanding, undefined);
+
+    const missing = transformNecramech({ Name: 'Voidrig' }, {}, {});
+    assert.strictEqual(missing?.bpCost, undefined);
+    assert.strictEqual(missing?.bpStanding, undefined);
+  });
+
+  it('maps BPStanding on warframes and weapons, not only necramechs', async () => {
+    const frame = await transformWarframe(
+      { Name: 'Cyte-09' },
+      {},
+      { 'Cyte-09': { BPStanding: 50000, MarketCost: 370 } }
+    );
+    assert.strictEqual(frame?.bpStanding, 50000);
+    assert.strictEqual(frame?.marketCost, 370);
+    assert.strictEqual(frame?.bpCost, undefined);
+
+    const weapon = await transformWeapon(
+      { Name: 'AX-52' },
+      {},
+      { 'AX-52': { BPStanding: 30000 } }
+    );
+    assert.strictEqual(weapon?.bpStanding, 30000);
+    assert.strictEqual(weapon?.bpCost, undefined);
+
+    const credits = await transformWeapon({ Name: 'Attica' }, {}, { Attica: { BPCost: 15000 } });
+    assert.strictEqual(credits?.bpCost, 15000);
+    assert.strictEqual(credits?.bpStanding, undefined);
+  });
+
+  it('merges bpStanding through the warframe and weapon wiki handlers', () => {
+    const wikia = baseWikia();
+    wikia.necramechs = [
+      {
+        name: 'Voidrig',
+        uniqueName: '/Lotus/Powersuits/EntratiMech/NechroTech',
+        url: 'https://wiki.warframe.com/w/Voidrig',
+        introduced: 'Update 38.6',
+        bpStanding: 5000
+      }
+    ];
+    wikia.warframes = [
+      {
+        name: 'Cyte-09',
+        uniqueName: '/Lotus/Powersuits/Cyte09/Cyte09',
+        url: 'https://wiki.warframe.com/w/Cyte-09',
+        introduced: 'Update 38.6',
+        bpStanding: 50000
+      }
+    ];
+    wikia.weapons.push({
+      name: 'Cortege',
+      uniqueName: '/Lotus/Weapons/Tenno/LongGuns/Cortege/Cortege',
+      url: 'https://wiki.warframe.com/w/Cortege',
+      introduced: 'Update 38.6',
+      slot: 'Primary',
+      bpStanding: 8000
+    });
+
+    const parsed = parser.parse(
+      buildRaw({
+        api: [
+          {
+            category: 'Warframes',
+            data: [
+              {
+                name: 'Voidrig',
+                uniqueName: '/Lotus/Powersuits/EntratiMech/NechroTech'
+              },
+              {
+                name: 'Cyte-09',
+                uniqueName: '/Lotus/Powersuits/Cyte09/Cyte09'
+              }
+            ]
+          },
+          {
+            category: 'Weapons',
+            data: [
+              {
+                name: 'Cortege',
+                uniqueName: '/Lotus/Weapons/Tenno/LongGuns/Cortege/Cortege',
+                slot: 1
+              }
+            ]
+          }
+        ],
+        wikia
+      })
+    );
+
+    const voidrig = findItem(parsed, 'Voidrig');
+    assert.strictEqual(voidrig?.type, 'Necramech');
+    assert.strictEqual(voidrig?.bpStanding, 5000);
+    assert.strictEqual(voidrig?.bpCost, undefined);
+    assert.strictEqual(findItem(parsed, 'Cyte-09')?.bpStanding, 50000);
+    assert.strictEqual(findItem(parsed, 'Cortege')?.bpStanding, 8000);
   });
 });
 

@@ -122,6 +122,7 @@ export interface WikiaWeapon {
   thumbnail?: string;
   marketCost?: number;
   bpCost?: number;
+  bpStanding?: number;
   introduced?: string;
   vaulted?: boolean;
   [key: string]: unknown;
@@ -144,6 +145,7 @@ export interface WikiaWarframe {
   color?: number;
   marketCost?: number;
   bpCost?: number;
+  bpStanding?: number;
   [key: string]: unknown;
 }
 
@@ -159,6 +161,8 @@ export interface WikiaNecramech {
   vaulted?: boolean;
   thumbnail?: string;
   marketCost?: number;
+  bpCost?: number;
+  bpStanding?: number;
   [key: string]: unknown;
 }
 
@@ -235,6 +239,7 @@ export interface VaultData {
 export interface Blueprint {
   MarketCost?: number | string;
   BPCost?: number | string;
+  BPStanding?: number | string;
   [key: string]: unknown;
 }
 
@@ -362,6 +367,7 @@ export interface ItemComplete extends Item {
   color?: number;
   marketCost?: number;
   bpCost?: number;
+  bpStanding?: number;
   masteryReq?: number;
   polarities?: string[];
   sex?: string;

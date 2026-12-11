@@ -1025,6 +1025,7 @@ class Parser {
     item.introduced = wikiaItem.introduced as never;
     item.marketCost = wikiaItem.marketCost;
     item.bpCost = wikiaItem.bpCost;
+    item.bpStanding = wikiaItem.bpStanding;
     item.masteryReq = item.masteryReq ?? wikiaItem.mr;
     item.polarities = wikiaItem.polarities;
     item.sex = wikiaItem.sex;
@@ -1040,6 +1041,7 @@ class Parser {
     item.ammo = wikiaItem.ammo;
     item.marketCost = typeof wikiaItem.marketCost === 'number' ? wikiaItem.marketCost : undefined;
     item.bpCost = wikiaItem.bpCost;
+    item.bpStanding = wikiaItem.bpStanding;
     item.masteryReq = item.masteryReq ?? wikiaItem.mr;
     item.polarities = wikiaItem.polarities;
     item.tags = wikiaItem.tags?.filter((t) => Boolean(t.trim()));

@@ -181,6 +181,8 @@ declare module '@wfcd/items' {
     components?: (Component | ComponentRef)[];
     marketCost?: number;
     bpCost?: number | '';
+    /** Wiki blueprint standing cost (`BPStanding`). Credit blueprint price stays on `bpCost`. */
+    bpStanding?: number;
     itemCount?: number;
   }
 
