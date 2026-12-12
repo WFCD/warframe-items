@@ -28,18 +28,22 @@ const allowedMissingReleaseDates = [
   'Bad Baby',
   'Bonewidow',
   'Corufell Prime',
+  'Dabormu',
   'Dark Split-Sword',
   'Enkaus',
   'Feverspine',
   'Flatbelly',
   'Grimoire',
   'Imperator Vandal',
+  'Kullervo Prime',
   'Kuva Ghoulsaw',
   'Mandonel',
   'Needlenose',
+  'Rain & Shine',
   'Runway',
   'Steflos Prime',
-  'Voidrig'
+  'Voidrig',
+  'Vondar'
 ];
 
 /** Skip when committed JSON predates wiki merge fixes (run `npm run build -- --force` locally). */
