@@ -1039,7 +1039,8 @@ declare module '@wfcd/items' {
     | 'Void'
     | 'Duviri'
     | 'Höllvania'
-    | 'Dark Refractory, Deimos';
+    | 'Dark Refractory, Deimos'
+    | 'Eris Mortem';
 
   type Element = Capitalize<keyof DamageTypes>;
 
