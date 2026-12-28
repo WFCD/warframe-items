@@ -762,6 +762,7 @@ declare module '@wfcd/items' {
     | 'aura'
     | 'madurai'
     | 'naramon'
+    | 'omni'
     | 'penjaga'
     | 'umbra'
     | 'unairu'
