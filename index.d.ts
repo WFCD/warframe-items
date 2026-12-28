@@ -853,6 +853,7 @@ declare module '@wfcd/items' {
     | 'Tektolyst Artifact'
     | 'Tenet'
     | 'Tenno'
+    | 'TennoGen'
     | 'Trials'
     | 'Tutorial'
     | 'Voruna'
