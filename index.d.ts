@@ -762,6 +762,7 @@ declare module '@wfcd/items' {
     | 'aura'
     | 'madurai'
     | 'naramon'
+    | 'omni'
     | 'penjaga'
     | 'umbra'
     | 'unairu'
@@ -852,6 +853,7 @@ declare module '@wfcd/items' {
     | 'Tektolyst Artifact'
     | 'Tenet'
     | 'Tenno'
+    | 'TennoGen'
     | 'Trials'
     | 'Tutorial'
     | 'Voruna'
@@ -1040,7 +1042,9 @@ declare module '@wfcd/items' {
     | 'Duviri'
     | 'Höllvania'
     | 'Dark Refractory, Deimos'
-    | 'Eris Mortem';
+    | 'Eris Mortem'
+    | 'Fornax'
+    | 'Perita';
 
   type Element = Capitalize<keyof DamageTypes>;
 
